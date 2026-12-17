@@ -1,0 +1,37 @@
+// ============================================================================
+// Microsoft Sentinel Lab — Azure Activity KQL Hunting Queries
+// Author: S. Sanath Kumar (github.com/ssanathkumar-dev)
+// Workspace: sk-sentinel / sk-sentinel-phase2
+// ============================================================================
+
+// 1. Baseline: Sample raw Azure Activity logs
+AzureActivity
+| take 10
+
+// 2. Events & Failures by Caller and Operation (Last 24h)
+AzureActivity
+| where TimeGenerated > ago(24h)
+| summarize
+    TotalEvents = count(),
+    FailedEvents = countif(ActivityStatusValue == "Failure")
+    by Caller, OperationName
+| sort by FailedEvents desc, TotalEvents desc
+| take 20
+
+// 3. Azure Activity Volume Over Time (1-hour bins)
+AzureActivity
+| where TimeGenerated > ago(24h)
+| summarize EventCount = count() by bin(TimeGenerated, 1h)
+| render timechart
+
+// 4. Top Callers by Event Volume (Pie Chart)
+AzureActivity
+| where TimeGenerated > ago(24h)
+| summarize Count = count() by Caller
+| top 10 by Count
+
+// 5. High-Risk Control Plane Action: Virtual Machine Deletion Hunt
+AzureActivity
+| where OperationNameValue == "MICROSOFT.COMPUTE/VIRTUALMACHINES/DELETE"
+| project TimeGenerated, Caller, CallerIpAddress, ActivityStatusValue, ResourceGroup
+| sort by TimeGenerated desc
