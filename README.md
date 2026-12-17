@@ -31,7 +31,7 @@ This repository documents a hands-on **Microsoft Sentinel** lab built to practic
 Deployed the primary Log Analytics workspace (`sk-sentinel`) in Central India, onboarded Microsoft Sentinel, and verified core data connectors.
 
 ![Log Analytics Workspace Overview](screenshots/01-workspace-overview.png)
-![Microsoft Sentinel Data Connectors](screenshots/02-data-connectors.jpg)
+![Microsoft Sentinel Data Connectors](screenshots/02-data-connectors.png)
 ![Tenant-based Microsoft Defender for Cloud Connector](screenshots/03-defender-for-cloud-connector.png)
 
 ### 2. Automated Azure Activity Ingestion via Policy
@@ -67,8 +67,8 @@ Confirmed live ingestion into the `AzureActivity` table and summarized event tot
 ### 2. Activity Visualization (Timechart & Caller Distribution)
 Visualized hourly activity spikes and top caller distribution to establish a baseline for anomalous control-plane behavior.
 
-![Activity Volume Timechart](screenshots/13-kql-activity-timechart.jpg)
-![Top Callers Pie Chart](screenshots/14-kql-activity-piechart.jpg)
+![Activity Volume Timechart](screenshots/13-kql-activity-timechart.png)
+![Top Callers Pie Chart](screenshots/14-kql-activity-piechart.png)
 
 ### 3. Control-Plane Hunt: Virtual Machine Deletion
 Deleted a lab virtual machine to simulate a destructive cloud action, then hunted for `MICROSOFT.COMPUTE/VIRTUALMACHINES/DELETE` to capture the caller identity, source IP, timestamp, status, and target resource group.
